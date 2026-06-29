@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: diablo-build-helper-postgres
+    environment:
+      POSTGRES_DB: diablo_build_helper
+      POSTGRES_USER: diablo
+      POSTGRES_PASSWORD: diablo
+    ports:
+      - "5432:5432"
+    volumes:
+      - diablo-build-helper-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U diablo -d diablo_build_helper"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  diablo-build-helper-pgdata:
